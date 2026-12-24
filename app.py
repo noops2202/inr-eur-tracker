@@ -6,7 +6,7 @@ import streamlit as st
 
 DATA = Path(__file__).parent / "data/rate_history.json"
 URL = "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=INR"
-TARGET = 96.0
+TARGET = 98.0
 st.set_page_config(page_title="INR → EUR Tracker", page_icon="💶", layout="wide")
 st.title("INR → EUR Exchange Rate Tracker")
 st.caption("Lower INR per EUR is better when converting rupees into euros.")
@@ -50,7 +50,7 @@ b.metric("All-time low tracked", f"₹{float(low):,.4f}" if low is not None else
          help=f"Since tracking began. Date: {state.get('all_time_low_date') or '—'}")
 c.metric("Euros for your amount", f"€{amount / rate:,.2f}")
 
-st.subheader("Target: ₹96 per €1")
+st.subheader("Target: ₹98 per €1")
 if rate <= TARGET:
     st.success(f"Target reached: ₹{rate:,.4f} per €1.")
 else:
