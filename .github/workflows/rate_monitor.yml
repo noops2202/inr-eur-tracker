@@ -1,3 +1,4 @@
+
 name: INR-EUR rate monitor
 
 on:
@@ -11,25 +12,33 @@ permissions:
 jobs:
   check-rate:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/setup-python@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependency
+
+      - name: Install dependencies
         run: python -m pip install requests
-      - name: Check rate and send alerts
+
+      - name: Check exchange rate and send Discord alerts
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python monitor.py
-      - name: Save updated history
+
+      - name: Save updated rate history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data/rate_history.json
+
           if ! git diff --cached --quiet; then
             git commit -m "Update INR-EUR rate history"
             git push
