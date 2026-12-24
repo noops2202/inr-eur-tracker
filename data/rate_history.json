@@ -1,6 +1,15 @@
 {
-  "history": [],
-  "all_time_low": null,
-  "all_time_low_date": null,
-  "below_target": false
-}\n
+  "history": [
+    {
+      "date": "2026-12-23",
+      "rate": 99.145,
+      "checked_at_utc": "2026-12-24T15:24:20+00:00"
+    }
+  ],
+  "all_time_low": 99.145,
+  "all_time_low_date": "2026-12-23",
+  "below_target": false,
+  "last_checked_utc": "2026-12-24T15:24:20+00:00",
+  "latest_rate": 99.145,
+  "latest_rate_date": "2026-12-23"
+}
