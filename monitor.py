@@ -13,14 +13,19 @@ def load():
     except (OSError, json.JSONDecodeError):
         return {"history": [], "all_time_low": None, "all_time_low_date": None, "below_target": False}
 
-def telegram(message):
-    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
-    if not token or not chat:
-        print("Telegram secrets not configured; alert logged only:\n" + message)
+def discord_alert(message):
+    webhook = os.getenv("DISCORD_WEBHOOK_URL")
+
+    if not webhook:
+        print("Discord webhook not configured.")
         return
-    resp = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                         json={"chat_id": chat, "text": message}, timeout=20)
-    resp.raise_for_status()
+
+    response = requests.post(
+        webhook,
+        json={"content": message},
+        timeout=20
+    )
+    response.raise_for_status()
 
 def main():
     FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -49,7 +54,7 @@ def main():
                  latest_rate=rate, latest_rate_date=date)
     FILE.write_text(json.dumps(state, indent=2) + "\n")
     for msg in alerts:
-        telegram(msg)
+        discord_alert(msg)
     print(f"{date}: 1 EUR = {rate:.4f} INR; new observation={new_observation}; alerts={len(alerts)}")
 
 if __name__ == "__main__":
