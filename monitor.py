@@ -4,7 +4,7 @@ from pathlib import Path
 import requests
 
 URL = "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=INR"
-TARGET = 96.0
+TARGET = 98.0
 FILE = Path(__file__).parent / "data/rate_history.json"
 
 def load():
