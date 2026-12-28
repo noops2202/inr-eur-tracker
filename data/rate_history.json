@@ -9,12 +9,17 @@
       "date": "2026-12-24",
       "rate": 99.3505,
       "checked_at_utc": "2026-12-24T20:49:00+00:00"
+    },
+    {
+      "date": "2026-12-28",
+      "rate": 99.8255,
+      "checked_at_utc": "2026-12-28T20:49:37+00:00"
     }
   ],
   "all_time_low": 99.145,
   "all_time_low_date": "2026-12-23",
   "below_target": false,
-  "last_checked_utc": "2026-12-28T10:08:10+00:00",
-  "latest_rate": 99.3505,
-  "latest_rate_date": "2026-12-24"
+  "last_checked_utc": "2026-12-28T20:49:37+00:00",
+  "latest_rate": 99.8255,
+  "latest_rate_date": "2026-12-28"
 }
